@@ -1,0 +1,158 @@
+{
+  "person": {
+    "id": "person_n1",
+    "display_name": "Mattheis van Leeuwen",
+    "notes": "N-of-1 owner. Canonical Person OS identity. Not inferred from any source user id."
+  },
+  "source_systems": [
+    {
+      "id": "src_hexaco_business",
+      "slug": "hexaco_business",
+      "name": "HEXACO application",
+      "kind": "assessment",
+      "authority": "source_of_truth",
+      "connection_status": "connector_ready",
+      "notes": "Multi-user production system. Person OS may ingest only the mapped owner identity. Live DB is not connected."
+    },
+    {
+      "id": "src_schwartz_business",
+      "slug": "schwartz_business",
+      "name": "Schwartz Values application",
+      "kind": "assessment",
+      "authority": "source_of_truth",
+      "connection_status": "connector_ready",
+      "notes": "Separate production system. Same isolation rule as HEXACO."
+    },
+    {
+      "id": "src_oura",
+      "slug": "oura",
+      "name": "Oura",
+      "kind": "physiology",
+      "authority": "source_of_truth",
+      "connection_status": "not_connected",
+      "notes": "Placeholder. Connector after the person model works."
+    },
+    {
+      "id": "src_activitywatch",
+      "slug": "activitywatch",
+      "name": "ActivityWatch",
+      "kind": "digital_behavior",
+      "authority": "source_of_truth",
+      "connection_status": "not_connected",
+      "notes": "Placeholder."
+    },
+    {
+      "id": "src_android_usage",
+      "slug": "android_usage",
+      "name": "Android usage",
+      "kind": "digital_behavior",
+      "authority": "source_of_truth",
+      "connection_status": "not_connected",
+      "notes": "Placeholder."
+    },
+    {
+      "id": "src_gmail",
+      "slug": "gmail",
+      "name": "Gmail",
+      "kind": "communication",
+      "authority": "source_of_truth",
+      "connection_status": "not_connected",
+      "notes": "Placeholder. Do not reduce later analysis to sentiment."
+    },
+    {
+      "id": "src_google_calendar",
+      "slug": "google_calendar",
+      "name": "Google Calendar",
+      "kind": "calendar",
+      "authority": "source_of_truth",
+      "connection_status": "not_connected",
+      "notes": "Placeholder for planned-life comparison."
+    },
+    {
+      "id": "src_information_diet",
+      "slug": "information_diet",
+      "name": "Information diet",
+      "kind": "attention",
+      "authority": "source_of_truth",
+      "connection_status": "not_connected",
+      "notes": "Placeholder."
+    },
+    {
+      "id": "src_work_activity",
+      "slug": "work_activity",
+      "name": "Work activity",
+      "kind": "output",
+      "authority": "source_of_truth",
+      "connection_status": "not_connected",
+      "notes": "Placeholder."
+    },
+    {
+      "id": "src_decisions",
+      "slug": "decisions",
+      "name": "Decisions",
+      "kind": "native",
+      "authority": "person_os",
+      "connection_status": "not_connected",
+      "notes": "Native Person OS module, not yet built."
+    },
+    {
+      "id": "src_experiments",
+      "slug": "experiments",
+      "name": "Experiments",
+      "kind": "native",
+      "authority": "person_os",
+      "connection_status": "not_connected",
+      "notes": "Native Person OS module, not yet built."
+    }
+  ],
+  "mappings": [
+    {
+      "id": "map_hexaco_fixture",
+      "person_id": "person_n1",
+      "source_system_id": "src_hexaco_business",
+      "external_id": "fixture_owner_hexaco",
+      "external_email": null,
+      "mapping_method": "manual",
+      "mapping_status": "active",
+      "confidence": 1,
+      "created_by": "phase1_fixture",
+      "notes": "Pipeline verification only. Replace with the real HEXACO user id before any live ingest."
+    },
+    {
+      "id": "map_schwartz_fixture",
+      "person_id": "person_n1",
+      "source_system_id": "src_schwartz_business",
+      "external_id": "fixture_owner_schwartz",
+      "external_email": null,
+      "mapping_method": "manual",
+      "mapping_status": "active",
+      "confidence": 1,
+      "created_by": "phase1_fixture",
+      "notes": "Pipeline verification only. Replace with the real Schwartz user id before any live ingest."
+    },
+    {
+      "id": "map_hexaco_live_pending",
+      "person_id": "person_n1",
+      "source_system_id": "src_hexaco_business",
+      "external_id": "PENDING_REAL_HEXACO_USER_ID",
+      "external_email": null,
+      "mapping_method": "manual",
+      "mapping_status": "pending",
+      "confidence": null,
+      "created_by": "phase1_scaffold",
+      "notes": "Activate only after the owner confirms the HEXACO source user id."
+    },
+    {
+      "id": "map_schwartz_live_pending",
+      "person_id": "person_n1",
+      "source_system_id": "src_schwartz_business",
+      "external_id": "PENDING_REAL_SCHWARTZ_USER_ID",
+      "external_email": null,
+      "mapping_method": "manual",
+      "mapping_status": "pending",
+      "confidence": null,
+      "created_by": "phase1_scaffold",
+      "notes": "Activate only after the owner confirms the Schwartz source user id."
+    }
+  ]
+}

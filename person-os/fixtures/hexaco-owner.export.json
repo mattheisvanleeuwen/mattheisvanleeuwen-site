@@ -1,0 +1,48 @@
+{
+  "source_system": "hexaco_business",
+  "exported_at": "2026-08-31T00:00:00.000Z",
+  "records": [
+    {
+      "source_record_id": "hexaco_fixture_admin_001",
+      "source_user_id": "fixture_owner_hexaco",
+      "administered_at": "2024-06-15T09:00:00.000Z",
+      "instrument": "HEXACO-PI-R",
+      "instrument_version": "100",
+      "scores": [
+        { "source_field": "honesty_humility_score", "raw_value": 3.0 },
+        { "source_field": "emotionality", "raw_value": 3.0 },
+        { "source_field": "extraversion", "raw_value": 3.0 },
+        { "source_field": "agreeableness", "raw_value": 3.0 },
+        { "source_field": "conscientiousness", "raw_value": 3.0 },
+        { "source_field": "openness", "raw_value": 3.0 },
+        { "source_field": "sincerity", "raw_value": 3.0 },
+        { "source_field": "fairness", "raw_value": 3.0 },
+        { "source_field": "greed_avoidance", "raw_value": 3.0 },
+        { "source_field": "modesty", "raw_value": 3.0 },
+        { "source_field": "fearfulness", "raw_value": 3.0 },
+        { "source_field": "anxiety", "raw_value": 3.0 },
+        { "source_field": "dependence", "raw_value": 3.0 },
+        { "source_field": "sentimentality", "raw_value": 3.0 },
+        { "source_field": "social_self_esteem", "raw_value": 3.0 },
+        { "source_field": "social_boldness", "raw_value": 3.0 },
+        { "source_field": "sociability", "raw_value": 3.0 },
+        { "source_field": "liveliness", "raw_value": 3.0 },
+        { "source_field": "forgiveness", "raw_value": 3.0 },
+        { "source_field": "gentleness", "raw_value": 3.0 },
+        { "source_field": "flexibility", "raw_value": 3.0 },
+        { "source_field": "patience", "raw_value": 3.0 },
+        { "source_field": "organization", "raw_value": 3.0 },
+        { "source_field": "diligence", "raw_value": 3.0 },
+        { "source_field": "perfectionism", "raw_value": 3.0 },
+        { "source_field": "prudence", "raw_value": 3.0 },
+        { "source_field": "aesthetic_appreciation", "raw_value": 3.0 },
+        { "source_field": "inquisitiveness", "raw_value": 3.0 },
+        { "source_field": "creativity", "raw_value": 3.0 },
+        { "source_field": "unconventionality", "raw_value": 3.0 }
+      ],
+      "raw": {
+        "note": "FIXTURE — midpoint 3.0 on every HEXACO-PI-R scale. Not a real assessment."
+      }
+    }
+  ]
+}

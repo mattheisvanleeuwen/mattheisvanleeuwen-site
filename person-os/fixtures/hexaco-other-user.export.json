@@ -1,0 +1,18 @@
+{
+  "source_system": "hexaco_business",
+  "exported_at": "2026-08-31T00:00:00.000Z",
+  "records": [
+    {
+      "source_record_id": "hexaco_other_should_never_import",
+      "source_user_id": "user_other_9999",
+      "source_user_email": "someone.else@example.com",
+      "administered_at": "2024-01-01T00:00:00.000Z",
+      "instrument": "HEXACO-PI-R",
+      "instrument_version": "100",
+      "scores": [{ "source_field": "honesty_humility_score", "raw_value": 1.1 }],
+      "raw": {
+        "note": "Other participant. Must be discarded by the allowlist."
+      }
+    }
+  ]
+}
