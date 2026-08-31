@@ -42,7 +42,11 @@ export function closeDb() {
   db = null;
 }
 
-function rows<T>(instance: Database, sql: string, params: unknown[] = []): T[] {
+function rows<T extends Record<string, unknown> = Record<string, unknown>>(
+  instance: Database,
+  sql: string,
+  params: unknown[] = [],
+): T[] {
   const stmt = instance.prepare(sql);
   stmt.bind(params as never[]);
   const out: T[] = [];
