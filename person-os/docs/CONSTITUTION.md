@@ -114,9 +114,17 @@ One Person. Many timestamped facts. Epistemic status on every fact.
 - **AssessmentScore** — domain, facet, or value score with source field name retained.
 - **SyncRun** — ingest audit: seen / imported / skipped / unmapped.
 
+### Phase 2 entities
+
+- **Document** — raw narrative material (roles, identities, events, reflections). Append-only self-report.
+- **Goal** — declared pursuit with horizon, status, priority, progress, optional deadline.
+- **GoalEdge** — `parent`, `contributes`, or `conflicts`. Cycles in parent/contributes are rejected.
+- **GoalLink** — optional link from a goal to a value code or later identity document.
+- **CheckIn** — lightweight daily ratings + optional note. Append-only. No interpretation column.
+
 ### Later entities (named, not created yet)
 
-Narrative documents, goals and goal edges, check-ins, observations, derived features, predictions, interventions, decisions, social edges, attention events.
+Observations, derived features, predictions, interventions, decisions, social edges, attention events, goal revision history.
 
 ### Higher-order views (logical, not tables)
 
@@ -210,9 +218,13 @@ This tree must become its own private GitHub repository. It is parked here only 
 
 ## H. Phase 1 schema
 
-See `src/server/schema.sql`. Minimum tables: `persons`, `source_systems`, `external_identities`, `assessments`, `assessment_scores`, `sync_runs`.
+See `src/server/schema.sql`.
 
-Deliberately omitted: goals, narrative, observations, embeddings, agent tables.
+Phase 1: `persons`, `source_systems`, `external_identities`, `assessments`, `assessment_scores`, `sync_runs`.
+
+Phase 2: `documents`, `goals`, `goal_edges`, `goal_links`, `check_ins`.
+
+Still omitted: observations, embeddings, agent tables, goal revision history.
 
 ---
 
@@ -232,11 +244,11 @@ Deliberately omitted: goals, narrative, observations, embeddings, agent tables.
 
 | Phase | Vertical slice | Stop when |
 | --- | --- | --- |
-| **1** | Person + sources + mappings + HEXACO/Schwartz connectors + profile UI + provenance | Owner HEXACO and Schwartz visible; sources untouched |
-| **2** | Native narrative + goal graph + daily check-in | Declared/narrated/experienced self have a place |
-| **3** | One live owner-scoped HEXACO/Schwartz sync (after credentials) | Fixture path retired for those sources |
-| **4** | Oura or calendar: desired / planned / lived | One three-way comparison works |
-| **5** | Predictions + interventions | First calibrated personal experiment |
-| **6** | Local agent runtime / MCP | Specialists query views, executive arbitrates |
+| **1** | Person + sources + mappings + HEXACO/Schwartz connectors + profile UI + provenance | Done (fixture path) |
+| **2** | Native narrative + goal graph + daily check-in | Done |
+| **3** | One live owner-scoped HEXACO/Schwartz sync (after credentials) | Blocked on owner IDs + export |
+| **4** | Oura or calendar: desired / planned / lived | Not started |
+| **5** | Predictions + interventions | Not started |
+| **6** | Local agent runtime / MCP | Not started |
 
-Phase 1 is what this branch implements. It then stops.
+Phase 2 is the current vertical slice. Live source ingest still waits on explicit identity mappings.

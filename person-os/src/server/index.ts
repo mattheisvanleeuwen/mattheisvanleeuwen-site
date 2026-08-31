@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { loadProfile, openDb } from "./db.js";
+import { createCheckIn, createDocument, createGoal, createGoalEdge, updateGoal } from "./native.js";
 import { seed } from "./seed.js";
 import { readFixture, syncSource } from "./sync.js";
 import type { SourceExport } from "../domain/types.js";
@@ -17,7 +18,7 @@ async function main() {
     res.json({
       ok: true,
       product: "Person OS",
-      phase: 1,
+      phase: 2,
       productionSourcesTouched: false,
     });
   });
@@ -45,6 +46,51 @@ async function main() {
       res.json(result);
     } catch (error) {
       res.status(400).json({ error: error instanceof Error ? error.message : "Sync failed" });
+    }
+  });
+
+  app.post("/api/documents", async (req, res) => {
+    try {
+      const db = await openDb();
+      res.status(201).json(createDocument(db, req.body));
+    } catch (error) {
+      res.status(400).json({ error: error instanceof Error ? error.message : "Document failed" });
+    }
+  });
+
+  app.post("/api/goals", async (req, res) => {
+    try {
+      const db = await openDb();
+      res.status(201).json(createGoal(db, req.body));
+    } catch (error) {
+      res.status(400).json({ error: error instanceof Error ? error.message : "Goal failed" });
+    }
+  });
+
+  app.patch("/api/goals/:id", async (req, res) => {
+    try {
+      const db = await openDb();
+      res.json(updateGoal(db, req.params.id, req.body));
+    } catch (error) {
+      res.status(400).json({ error: error instanceof Error ? error.message : "Goal update failed" });
+    }
+  });
+
+  app.post("/api/goals/edges", async (req, res) => {
+    try {
+      const db = await openDb();
+      res.status(201).json(createGoalEdge(db, req.body));
+    } catch (error) {
+      res.status(400).json({ error: error instanceof Error ? error.message : "Goal edge failed" });
+    }
+  });
+
+  app.post("/api/check-ins", async (req, res) => {
+    try {
+      const db = await openDb();
+      res.status(201).json(createCheckIn(db, req.body));
+    } catch (error) {
+      res.status(400).json({ error: error instanceof Error ? error.message : "Check-in failed" });
     }
   });
 

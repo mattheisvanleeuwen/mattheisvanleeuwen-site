@@ -58,6 +58,42 @@ The connector records whichever set the export actually contains. It does not in
 }
 ```
 
+## Native provenance
+
+```json
+{
+  "source_system": "person_os_native",
+  "recorded_at": "ISO-8601",
+  "writer": "owner",
+  "method": "direct_entry"
+}
+```
+
+Narrative, goals, and check-ins are `self_report`. They are never written as `ai_inference`.
+
+## Self aspects
+
+| Aspect | Phase 2 source | Status |
+| --- | --- | --- |
+| Declared | Goals + questionnaire assessments | Present |
+| Narrated | Documents, raw text | Present |
+| Experienced | Check-ins | Present |
+| Observed | Behavioral sources | Not connected |
+
+These aspects are not reconciled automatically.
+
+## Goals
+
+Horizons: `life` → `yearly` → `quarterly` → `monthly` → `weekly` → `daily`.  
+Edges: `parent` (child → parent), `contributes`, `conflicts`.  
+Goals are current-state objects (`updated_at`). Check-ins and documents are append-only. Goal revision history is deferred.
+
+## Check-ins
+
+Optional integers 0–10: mood, energy, stress, focus, motivation, meaning, social_connectedness, confidence, fatigue.  
+Plus optional free text: “Anything important today?”  
+At least one rating or a note is required.
+
 ## Identity
 
 `persons.id` is the only person key inside Person OS.  

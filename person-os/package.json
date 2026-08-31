@@ -2,7 +2,7 @@
   "name": "person-os",
   "private": true,
   "version": "0.1.0",
-  "description": "Person OS — longitudinal computational model of a person. Phase 1: identity, provenance, HEXACO/Schwartz connectors.",
+  "description": "Person OS — longitudinal computational model of a person. Phase 2: identity, connectors, narrative, goals, check-ins.",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",

@@ -1,6 +1,6 @@
 # Person OS
 
-Longitudinal computational model of a person. Phase 1: one canonical identity, a source registry, explicit identity mappings, and safe HEXACO / Schwartz connectors.
+Longitudinal computational model of a person. Phase 2: identity and connectors, plus native narrative, a goal graph, and daily check-ins.
 
 This directory is self-contained. It is temporarily parked beside a public Wix site repository and should move to a private GitHub repository.
 
@@ -12,6 +12,7 @@ This directory is self-contained. It is temporarily parked beside a public Wix s
 - Ingests **fixture** owner exports
 - Refuses other participants
 - Displays a Person Profile with provenance
+- Stores raw narrative documents, a goal graph (parent / contributes / conflicts), and append-only check-ins
 - Does **not** query or modify production HEXACO or Schwartz databases
 
 ## Run

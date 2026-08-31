@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import initSqlJs, { type Database } from "sql.js";
 import type { AssessmentInsert, IngestStore } from "../connectors/ingest.js";
 import type { IdentityMapping, SyncResult } from "../domain/types.js";
+import { listNative } from "./native.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -183,6 +184,7 @@ export function loadProfile(instance: Database) {
   );
   const scores = rows(instance, "SELECT * FROM assessment_scores");
   const syncRuns = rows(instance, "SELECT * FROM sync_runs ORDER BY started_at DESC LIMIT 20");
+  const native = listNative(instance);
 
   return {
     person,
@@ -200,6 +202,7 @@ export function loadProfile(instance: Database) {
         })),
     })),
     syncRuns,
+    ...native,
   };
 }
 

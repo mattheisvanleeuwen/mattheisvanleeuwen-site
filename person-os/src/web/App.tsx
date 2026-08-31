@@ -1,4 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import { CheckInSection } from "./CheckIn";
+import { GoalsSection } from "./Goals";
+import { NarrativeSection } from "./Narrative";
+import type { CheckInRow, DocumentRow, GoalEdge, GoalLink, GoalRow, SelfAspects } from "./types";
+import { Badge, Card, SectionTitle } from "./ui";
 
 type Score = {
   code: string;
@@ -57,6 +62,12 @@ type Profile = {
   identities: Identity[];
   assessments: Assessment[];
   syncRuns: SyncRun[];
+  documents: DocumentRow[];
+  goals: GoalRow[];
+  goalEdges: GoalEdge[];
+  goalLinks: GoalLink[];
+  checkIns: CheckInRow[];
+  selfAspects: SelfAspects;
 };
 
 const PLACEHOLDER_SLUGS = [
@@ -108,6 +119,18 @@ export function App() {
     refresh().catch((err: Error) => setError(err.message));
   }, []);
 
+  async function postJson(url: string, body: unknown, method = "POST") {
+    const response = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error ?? "Request failed");
+    await refresh();
+    return payload;
+  }
+
   async function sync(slug: string) {
     setBusy(slug);
     setError(null);
@@ -144,11 +167,11 @@ export function App() {
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12">
-      <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-stone-500">Person OS · Phase 1</p>
+      <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-stone-500">Person OS · Phase 2</p>
       <h1 className="font-serif text-4xl leading-tight text-stone-950">Person model</h1>
       <p className="mt-3 max-w-2xl text-stone-600">
-        One person, many sources, explicit provenance. This slice only answers: can Person OS identify
-        one person and assemble HEXACO and Schwartz views without mixing other people's data?
+        One shared person model. Declared goals, narrated identity, experienced states, and imported
+        assessments stay distinct. Disagreement is information, not an error to resolve.
       </p>
 
       <div className="mt-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
@@ -181,6 +204,99 @@ export function App() {
             ))}
           </ul>
         </Card>
+      </section>
+
+      <section className="mt-10">
+        <SectionTitle>Self aspects</SectionTitle>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Card>
+            <Badge>Declared</Badge>
+            <p className="mt-2 text-sm">{profile.selfAspects.declared.meaning}</p>
+            <p className="mt-1 font-mono text-xs text-stone-500">{profile.selfAspects.declared.goalCount} goals</p>
+          </Card>
+          <Card>
+            <Badge>Narrated</Badge>
+            <p className="mt-2 text-sm">{profile.selfAspects.narrated.meaning}</p>
+            <p className="mt-1 font-mono text-xs text-stone-500">{profile.selfAspects.narrated.documentCount} documents</p>
+          </Card>
+          <Card>
+            <Badge>Experienced</Badge>
+            <p className="mt-2 text-sm">{profile.selfAspects.experienced.meaning}</p>
+            <p className="mt-1 font-mono text-xs text-stone-500">{profile.selfAspects.experienced.checkInCount} check-ins</p>
+          </Card>
+          <Card>
+            <Badge>Observed</Badge>
+            <p className="mt-2 text-sm">{profile.selfAspects.observed.meaning}</p>
+            <p className="mt-1 font-mono text-xs text-stone-500">{profile.selfAspects.observed.reason}</p>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <SectionTitle>Narrative / roles</SectionTitle>
+        <NarrativeSection
+          documents={profile.documents}
+          onCreate={async (input) => {
+            setError(null);
+            try {
+              await postJson("/api/documents", input);
+            } catch (err) {
+              setError(err instanceof Error ? err.message : "Document failed");
+              throw err;
+            }
+          }}
+        />
+      </section>
+
+      <section className="mt-10">
+        <SectionTitle>Goals</SectionTitle>
+        <GoalsSection
+          goals={profile.goals}
+          edges={profile.goalEdges}
+          links={profile.goalLinks}
+          onCreate={async (input) => {
+            setError(null);
+            try {
+              await postJson("/api/goals", input);
+            } catch (err) {
+              setError(err instanceof Error ? err.message : "Goal failed");
+              throw err;
+            }
+          }}
+          onEdge={async (input) => {
+            setError(null);
+            try {
+              await postJson("/api/goals/edges", input);
+            } catch (err) {
+              setError(err instanceof Error ? err.message : "Relation failed");
+              throw err;
+            }
+          }}
+          onUpdate={async (id, patch) => {
+            setError(null);
+            try {
+              await postJson(`/api/goals/${id}`, patch, "PATCH");
+            } catch (err) {
+              setError(err instanceof Error ? err.message : "Goal update failed");
+            }
+          }}
+        />
+      </section>
+
+      <section className="mt-10">
+        <SectionTitle>Current state</SectionTitle>
+        <CheckInSection
+          checkIns={profile.checkIns}
+          onCreate={async (input) => {
+            setError(null);
+            try {
+              await postJson("/api/check-ins", input);
+            } catch (err) {
+              setError(err instanceof Error ? err.message : "Check-in failed");
+              throw err;
+            }
+          }}
+        />
       </section>
 
       <section className="mt-10">
@@ -341,22 +457,6 @@ function SourceCard({
         {busy ? "Syncing…" : "Sync fixture export"}
       </button>
     </div>
-  );
-}
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-3 font-serif text-2xl text-stone-950">{children}</h2>;
-}
-
-function Card({ children }: { children: React.ReactNode }) {
-  return <div className="rounded-xl border border-stone-200 bg-white/80 p-5 shadow-sm">{children}</div>;
-}
-
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex rounded-full bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-stone-700">
-      {children}
-    </span>
   );
 }
 

@@ -24,6 +24,15 @@
       "notes": "Separate production system. Same isolation rule as HEXACO."
     },
     {
+      "id": "src_person_os_native",
+      "slug": "person_os_native",
+      "name": "Person OS native",
+      "kind": "native",
+      "authority": "person_os",
+      "connection_status": "connected_live",
+      "notes": "Narrative, goals, and check-ins entered in Person OS. Authoritative for declared, narrated, and experienced self."
+    },
+    {
       "id": "src_oura",
       "slug": "oura",
       "name": "Oura",

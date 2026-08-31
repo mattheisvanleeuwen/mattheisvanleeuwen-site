@@ -43,3 +43,21 @@
 **Decision:** Email never creates or completes a mapping.
 
 **Why:** The same human has multiple emails; other people may share organizational domains; HEXACO and Schwartz may not share IDs.
+
+## ADR-007 — Phase 2 is native data, not live source ingest
+
+**Decision:** After Phase 1, implement narrative, the goal graph, and daily check-ins before connecting production HEXACO/Schwartz.
+
+**Why:** Live ingest is blocked on owner `external_id` values and a scoped export. Native data does not require those credentials and is the rest of the stated first MVP.
+
+## ADR-008 — Declared / narrated / experienced stay unreconciled
+
+**Decision:** Goals, documents, and check-ins are separate tables and separate UI sections. The profile shows counts; it does not merge them into one “true self”.
+
+**Why:** Disagreement is a future analytic object, not a data-cleaning problem.
+
+## ADR-009 — Goals are mutable; check-ins and documents are append-only
+
+**Decision:** Goal status and progress may be updated in place. Check-ins and narrative documents are insert-only.
+
+**Why:** A goal is a living declared object. A check-in is a timestamped measurement. Overwriting a check-in would destroy the longitudinal series. Goal revision history can be added later without changing this contract.
