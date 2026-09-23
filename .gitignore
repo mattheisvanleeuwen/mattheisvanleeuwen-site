@@ -4,3 +4,10 @@ node_modules/
 .idea/
 .wix/
 jsconfig.json
+
+# Person OS local runtime (never commit live data)
+person-os/data/*.sqlite
+person-os/data/*.sqlite-journal
+person-os/dist/
+person-os/.env
+person-os/.env.local

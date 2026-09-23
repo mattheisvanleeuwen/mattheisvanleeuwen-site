@@ -1,0 +1,28 @@
+{
+  "source_system": "schwartz_business",
+  "exported_at": "2026-08-31T00:00:00.000Z",
+  "records": [
+    {
+      "source_record_id": "schwartz_fixture_admin_001",
+      "source_user_id": "fixture_owner_schwartz",
+      "administered_at": "2024-06-16T09:00:00.000Z",
+      "instrument": "Schwartz-PVQ",
+      "instrument_version": "10",
+      "scores": [
+        { "source_field": "self_direction", "raw_value": 4.0 },
+        { "source_field": "stimulation", "raw_value": 4.0 },
+        { "source_field": "hedonism", "raw_value": 4.0 },
+        { "source_field": "achievement", "raw_value": 4.0 },
+        { "source_field": "power", "raw_value": 4.0 },
+        { "source_field": "security", "raw_value": 4.0 },
+        { "source_field": "conformity", "raw_value": 4.0 },
+        { "source_field": "tradition", "raw_value": 4.0 },
+        { "source_field": "benevolence", "raw_value": 4.0 },
+        { "source_field": "universalism", "raw_value": 4.0 }
+      ],
+      "raw": {
+        "note": "FIXTURE — constant 4.0 on the original 10 Schwartz values. Not a real assessment."
+      }
+    }
+  ]
+}
